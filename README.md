@@ -6,6 +6,9 @@ Install `pm` with Homebrew:
 brew install zdpk/pm/pm
 ```
 
+The formula installs the prebuilt release binary. It does not install the Rust
+toolchain.
+
 Or tap first:
 
 ```bash

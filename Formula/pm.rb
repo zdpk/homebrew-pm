@@ -1,21 +1,31 @@
 class Pm < Formula
   desc "Portable project manager for deterministic Git workspaces"
   homepage "https://github.com/zdpk/pm"
-  url "https://github.com/zdpk/pm.git",
-      tag:      "v0.5.0",
-      revision: "1329da5497053f418ac8e1807c12bd13aa108d09"
   license all_of: ["MIT", "CC0-1.0"]
-  head "https://github.com/zdpk/pm.git", branch: "main"
 
-  depends_on "pkgconf" => :build
-  depends_on "rust" => :build
   depends_on "openssl@3"
 
-  def install
-    ENV["OPENSSL_DIR"] = formula_opt_prefix("openssl@3")
+  on_macos do
+    on_arm do
+      url "https://github.com/zdpk/pm/releases/download/v0.5.0/pm-v0.5.0-aarch64-apple-darwin.tar.gz"
+      sha256 "ef213c408075f52112cc24e670462f25a94591b9e2400bd149bb80ee938e9671"
+    end
+  end
 
-    system "git", "submodule", "update", "--init", "--recursive"
-    system "cargo", "install", *std_cargo_args(path: "."), "--bin", "pm"
+  on_linux do
+    on_arm do
+      url "https://github.com/zdpk/pm/releases/download/v0.5.0/pm-v0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "6126e8d32c37dcddec3b2c6516077a17501431ad8ab39c2e4d88320260424305"
+    end
+
+    on_intel do
+      url "https://github.com/zdpk/pm/releases/download/v0.5.0/pm-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "0c980eaa4bc1fe136f77beb322ba30f8cce01564f4091eb4a3924e5af3e9ca90"
+    end
+  end
+
+  def install
+    bin.install "pm"
   end
 
   test do
